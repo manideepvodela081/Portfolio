@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vodela Manideep – Aerospace Engineer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+  :root {
+    --navy: #0f2044;
+    --blue: #1a3a6e;
+    --accent: #2563eb;
+    --accent-light: #3b82f6;
+    --sky: #e8f0fe;
+    --white: #ffffff;
+    --offwhite: #f8faff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --grad: linear-gradient(135deg, #0f2044 0%, #1a3a6e 50%, #1e4d9b 100%);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--offwhite);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(15,32,68,0.96);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.1rem; font-weight: 700; color: #fff; letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--accent-light); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: #fff; }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--grad);
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 80px 2rem 4rem;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232563eb' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    max-width: 1100px; width: 100%; gap: 4rem;
+    position: relative; z-index: 1;
+    align-items: center;
+  }
+  .hero-eyebrow {
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.15em;
+    color: var(--accent-light); text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .hero-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 700; color: #fff; line-height: 1.1;
+    margin-bottom: 0.75rem;
+  }
+  .hero-name span { color: var(--accent-light); }
+  .hero-title {
+    font-size: 1.05rem; color: rgba(255,255,255,0.72);
+    margin-bottom: 1.5rem; font-weight: 400;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+  .hero-tag {
+    background: rgba(37,99,235,0.25); border: 1px solid rgba(59,130,246,0.4);
+    color: rgba(255,255,255,0.85); padding: 0.3rem 0.8rem; border-radius: 100px;
+    font-size: 0.78rem; font-weight: 500;
+  }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: #fff; padding: 0.7rem 1.6rem;
+    border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    transition: background 0.2s, transform 0.15s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--accent-light); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: #fff; padding: 0.7rem 1.6rem;
+    border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    border: 1.5px solid rgba(255,255,255,0.35); transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+  /* hero right: stat cards */
+  .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-card {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px; padding: 1.4rem; backdrop-filter: blur(6px);
+    transition: background 0.2s;
+  }
+  .stat-card:hover { background: rgba(255,255,255,0.11); }
+  .stat-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem; font-weight: 700; color: var(--accent-light);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.6); margin-top: 0.3rem; }
+  .stat-card.wide { grid-column: span 2; }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700;
+    color: var(--navy); margin-bottom: 2.5rem;
+  }
+  .section-title span { color: var(--accent); }
+
+  /* ─── EXPERIENCE ─── */
+  #experience { background: #fff; }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0.5rem; bottom: 0;
+    width: 2px; background: linear-gradient(to bottom, var(--accent), var(--border));
+    border-radius: 2px;
+  }
+  .timeline-item { position: relative; margin-bottom: 2.5rem; }
+  .timeline-dot {
+    position: absolute; left: -2.4rem; top: 0.35rem;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--accent); border: 3px solid var(--offwhite);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .exp-card {
+    background: var(--offwhite); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.5rem 1.75rem;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .exp-card:hover { box-shadow: 0 8px 24px rgba(37,99,235,0.1); transform: translateY(-2px); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.35rem; }
+  .exp-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+  .exp-company { font-size: 0.875rem; font-weight: 600; color: var(--accent); margin-bottom: 0.75rem; }
+  .exp-period {
+    font-size: 0.78rem; background: var(--sky); color: var(--accent);
+    padding: 0.25rem 0.7rem; border-radius: 100px; font-weight: 600; white-space: nowrap;
+  }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 0.875rem; color: var(--muted); padding: 0.2rem 0;
+    padding-left: 1.2rem; position: relative;
+  }
+  .exp-bullets li::before {
+    content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 0.7rem; top: 0.3rem;
+  }
+
+  /* ─── PROJECTS ─── */
+  #projects { background: var(--offwhite); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.75rem; }
+  .project-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; transition: box-shadow 0.25s, transform 0.2s;
+  }
+  .project-card:hover { box-shadow: 0 12px 32px rgba(37,99,235,0.12); transform: translateY(-3px); }
+  .project-header {
+    background: var(--grad); padding: 1.5rem 1.75rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .project-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+  .project-name {
+    font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 700;
+    color: #fff; line-height: 1.3;
+  }
+  .project-year { font-size: 0.75rem; color: rgba(255,255,255,0.6); margin-top: 0.2rem; }
+  .project-body { padding: 1.5rem 1.75rem; }
+  .project-desc { font-size: 0.875rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.65; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+  .project-tag {
+    background: var(--sky); color: var(--accent); padding: 0.2rem 0.65rem;
+    border-radius: 100px; font-size: 0.72rem; font-weight: 600;
+  }
+  .result-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .result-chip {
+    background: #f0fdf4; border: 1px solid #bbf7d0;
+    color: #16a34a; padding: 0.25rem 0.7rem; border-radius: 8px;
+    font-size: 0.75rem; font-weight: 600;
+  }
+
+  /* ─── SKILLS ─── */
+  #skills { background: #fff; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .skill-group { background: var(--offwhite); border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem; }
+  .skill-group-title {
+    font-family: 'Space Grotesk', sans-serif; font-size: 0.875rem; font-weight: 700;
+    color: var(--navy); margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.5rem;
+  }
+  .skill-group-title span { font-size: 1.1rem; }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .skill-pill {
+    background: #fff; border: 1.5px solid var(--border); color: var(--text);
+    padding: 0.3rem 0.75rem; border-radius: 100px; font-size: 0.78rem; font-weight: 500;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .skill-pill:hover { border-color: var(--accent); background: var(--sky); color: var(--accent); }
+  .skill-pill.primary { border-color: var(--accent); background: var(--sky); color: var(--accent); font-weight: 600; }
+
+  /* ─── CERTIFICATIONS ─── */
+  #certifications { background: var(--offwhite); }
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+  .cert-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem 1.5rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .cert-card:hover { box-shadow: 0 6px 20px rgba(37,99,235,0.09); transform: translateY(-2px); }
+  .cert-icon {
+    width: 42px; height: 42px; border-radius: 10px; background: var(--sky);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .cert-name { font-size: 0.9rem; font-weight: 700; color: var(--navy); margin-bottom: 0.2rem; }
+  .cert-issuer { font-size: 0.78rem; color: var(--muted); }
+  .cert-period { font-size: 0.72rem; color: var(--accent); font-weight: 600; margin-top: 0.25rem; }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--grad); }
+  #contact .section-title { color: #fff; }
+  #contact .section-label { color: var(--accent-light); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .contact-text { font-size: 1rem; color: rgba(255,255,255,0.75); line-height: 1.7; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.9rem;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px; padding: 1rem 1.25rem; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .contact-link:hover { background: rgba(255,255,255,0.14); }
+  .contact-link-icon { font-size: 1.2rem; }
+  .contact-link-label { font-size: 0.72rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.08em; }
+  .contact-link-value { font-size: 0.9rem; color: #fff; font-weight: 500; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #080f20; text-align: center; padding: 1.5rem;
+    font-size: 0.8rem; color: rgba(255,255,255,0.35);
+  }
+
+  @media (max-width: 768px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-stats { display: none; }
+    .contact-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 1.25rem; }
+    .nav-links { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">VM <span>//</span> Aerospace</div>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">Aeronautical Engineer · Hyderabad, India</div>
+      <h1 class="hero-name">Vodela<br><span>Manideep</span></h1>
+      <p class="hero-title">CFD & Simulation  ·  UAV Design & Operations  ·  Defence & Aerospace</p>
+      <div class="hero-tags">
+        <span class="hero-tag">ANSYS Fluent</span>
+        <span class="hero-tag">CATIA V5</span>
+        <span class="hero-tag">SolidWorks</span>
+        <span class="hero-tag">FEA / FEM</span>
+        <span class="hero-tag">Drone Assembly</span>
+        <span class="hero-tag">MRO Compliance</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#contact" class="btn-primary">Get in Touch</a>
+        <a href="#projects" class="btn-outline">View Projects</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Industry Internships<br>BDL · Triad Aero · GMR</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">2+</div>
+        <div class="stat-label">FEA Research Projects<br>Turbine Blades · Composites</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">5+</div>
+        <div class="stat-label">CAD & Simulation Tools<br>Proficient</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">B.Tech</div>
+        <div class="stat-label">Aeronautical Engineering<br>MLRIT, 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label">Career Journey</div>
+    <h2 class="section-title">Work <span>Experience</span></h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div class="exp-title">Intern – Quality & Technical Compliance</div>
+            <span class="exp-period">Jul 2025 – Sep 2025</span>
+          </div>
+          <div class="exp-company">GMR Aerotechnic, Hyderabad · Civil Aviation MRO</div>
+          <ul class="exp-bullets">
+            <li>Reviewed job cards against technical specifications to ensure regulatory compliance and identify material discrepancies.</li>
+            <li>Maintained systematic documentation of maintenance records ensuring audit readiness and traceability to MRO standards.</li>
+            <li>Developed practical familiarity with Maintenance, Repair & Overhaul (MRO) processes in a civil aviation environment.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div class="exp-title">Project Intern – CFD & Aerodynamics</div>
+            <span class="exp-period">Dec 2024 – Feb 2025</span>
+          </div>
+          <div class="exp-company">Bharat Dynamics Limited (BDL), Hyderabad · Govt. of India PSU Defence</div>
+          <ul class="exp-bullets">
+            <li>Conducted CFD analysis on a fixed-pitch propeller using ANSYS Fluent and Pointwise, evaluating aerodynamic performance across multiple flow conditions.</li>
+            <li>Prepared detailed technical reports communicating simulation results and engineering insights to senior engineers.</li>
+            <li>Operated within defence-grade quality standards and documentation protocols of a Government of India PSU.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div class="exp-title">Intern – UAV Design & Manufacturing</div>
+            <span class="exp-period">Sep 2023 – Dec 2023</span>
+          </div>
+          <div class="exp-company">Triad Aerospace Pvt Ltd, Hyderabad · UAV Startup</div>
+          <ul class="exp-bullets">
+            <li>Designed UAV structural components in CATIA V5 and SolidWorks; produced 3D-printed prototype parts meeting design tolerances.</li>
+            <li>Assembled and performed comprehensive ground checks on quadcopter drones — hardware integration, sensor calibration, and pre-flight verification.</li>
+            <li>Supported full UAV manufacturing pipeline from component fabrication to final assembly; qualified FPV quadcopter pilot.</li>
+            <li>Managed inventory oversight and contributed to drone hardware solutions for UAV manufacturing processes.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label">Research & Engineering</div>
+    <h2 class="section-title">Academic <span>Projects</span></h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">⚙️</div>
+          <div>
+            <div class="project-name">Structural & Thermal Analysis of Ti-6242 Turbine Blade with Graphene-Zirconium Coating</div>
+            <div class="project-year">B.Tech Final Year Project · 2024–2025 · MLR Institute of Technology</div>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="project-desc">Performed comprehensive FEA on Ti-6242 alloy turbine blades coated with a novel graphene-zirconium (CVD-deposited, 0.01 mm) layer. Modelled in CATIA V5, analysed in ANSYS Workbench (Static Structural + Steady-State Thermal). Comparative study against pure titanium and aluminium alloys confirmed the coated Ti-6242 as optimal for turbine applications.</p>
+          <div class="project-tags">
+            <span class="project-tag">ANSYS Workbench</span>
+            <span class="project-tag">CATIA V5</span>
+            <span class="project-tag">FEA / FEM</span>
+            <span class="project-tag">CVD Coatings</span>
+            <span class="project-tag">Thermal Analysis</span>
+            <span class="project-tag">Ti-6242</span>
+          </div>
+          <div class="result-row">
+            <span class="result-chip">Max stress: 422.1 MPa (below yield)</span>
+            <span class="result-chip">Min temp at root: 25.5°C vs 1124°C (Al)</span>
+            <span class="result-chip">Deformation: 0.84 mm at blade tip</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">🪖</div>
+          <div>
+            <div class="project-name">Design & Development of Military Helmet Using Hybrid Natural Fiber Composites</div>
+            <div class="project-year">Academic Project · 2025 · MLR Institute of Technology</div>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="project-desc">Designed a ballistic-protection military helmet leveraging hybrid natural fiber composite materials to achieve superior impact resistance, lightweight durability, and sustainability over conventional Kevlar/polycarbonate designs. Analysed material behaviour under high-stress loading conditions relevant to defence applications.</p>
+          <div class="project-tags">
+            <span class="project-tag">Composite Materials</span>
+            <span class="project-tag">Structural Analysis</span>
+            <span class="project-tag">Defence Engineering</span>
+            <span class="project-tag">Natural Fiber Composites</span>
+          </div>
+          <div class="result-row">
+            <span class="result-chip">Hybrid natural fiber design</span>
+            <span class="result-chip">High-stress loading analysis</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label">Technical Toolkit</div>
+    <h2 class="section-title">Skills & <span>Expertise</span></h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title"><span>🔬</span> CFD & Simulation</div>
+        <div class="skill-pills">
+          <span class="skill-pill primary">ANSYS Fluent</span>
+          <span class="skill-pill primary">ANSYS Workbench</span>
+          <span class="skill-pill primary">Pointwise</span>
+          <span class="skill-pill">FEA / FEM</span>
+          <span class="skill-pill">Static Structural</span>
+          <span class="skill-pill">Steady-State Thermal</span>
+          <span class="skill-pill">Mesh Generation</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title"><span>✏️</span> CAD & 3D Design</div>
+        <div class="skill-pills">
+          <span class="skill-pill primary">CATIA V5</span>
+          <span class="skill-pill primary">SolidWorks</span>
+          <span class="skill-pill">AutoCAD</span>
+          <span class="skill-pill">3D Printing</span>
+          <span class="skill-pill">IGES Export</span>
+          <span class="skill-pill">Surface Modelling</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title"><span>🚁</span> UAV & Drone</div>
+        <div class="skill-pills">
+          <span class="skill-pill primary">Quadcopter Assembly</span>
+          <span class="skill-pill primary">FPV Piloting</span>
+          <span class="skill-pill">Hardware Integration</span>
+          <span class="skill-pill">Sensor Calibration</span>
+          <span class="skill-pill">Pre-flight Checks</span>
+          <span class="skill-pill">Drone Hardware</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title"><span>🧪</span> Domain Knowledge</div>
+        <div class="skill-pills">
+          <span class="skill-pill primary">Aerodynamics</span>
+          <span class="skill-pill">Composite Materials</span>
+          <span class="skill-pill">Turbine Systems</span>
+          <span class="skill-pill">MRO Compliance</span>
+          <span class="skill-pill">Thermal Management</span>
+          <span class="skill-pill">Tech Documentation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="container">
+    <div class="section-label">Credentials</div>
+    <h2 class="section-title">Certifications & <span>Achievements</span></h2>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon">🎓</div>
+        <div>
+          <div class="cert-name">NPTEL – Aircraft Design</div>
+          <div class="cert-issuer">IIT Kanpur (SWAYAM) · Score: 50%</div>
+          <div class="cert-period">Jan – Apr 2024 · 12-Week Course</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🛡️</div>
+        <div>
+          <div class="cert-name">Internship Certificate – BDL</div>
+          <div class="cert-issuer">Bharat Dynamics Limited · CFD & Aerodynamics</div>
+          <div class="cert-period">Dec 2024 – Feb 2025</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🚁</div>
+        <div>
+          <div class="cert-name">Internship Certificate – Triad Aerospace</div>
+          <div class="cert-issuer">Triad Aerospace Pvt Ltd · UAV Design & Manufacturing</div>
+          <div class="cert-period">Sep – Dec 2023</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">✈️</div>
+        <div>
+          <div class="cert-name">Internship Certificate – GMR Aerotechnic</div>
+          <div class="cert-issuer">GMR Aerotechnic · Quality & Technical Compliance</div>
+          <div class="cert-period">Jul – Sep 2025</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🔧</div>
+        <div>
+          <div class="cert-name">SolidWorks Certification</div>
+          <div class="cert-issuer">Dassault Systèmes · CAD Modelling & Design</div>
+          <div class="cert-period">Certified</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🏆</div>
+        <div>
+          <div class="cert-name">SAE ADDC</div>
+          <div class="cert-issuer">Society of Automotive Engineers · Aero Design & Development Challenge</div>
+          <div class="cert-period">Participant</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Let's Connect</div>
+    <h2 class="section-title">Get in <span style="color:var(--accent-light)">Touch</span></h2>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-text">
+          I'm actively seeking entry-level roles in aerospace engineering, UAV technology, or defence R&D. With hands-on experience across CFD simulation, UAV design, and MRO compliance, I bring a practical, multi-domain perspective to any engineering team.<br><br>
+          Feel free to reach out for opportunities, collaborations, or just to talk aerospace!
+        </p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:Manideepvodela081@gmail.com" class="contact-link">
+          <span class="contact-link-icon">✉️</span>
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-value">Manideepvodela081@gmail.com</div>
+          </div>
+        </a>
+        <a href="tel:+917386293764" class="contact-link">
+          <span class="contact-link-icon">📞</span>
+          <div>
+            <div class="contact-link-label">Phone</div>
+            <div class="contact-link-value">+91 7386293764</div>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/Manideepvodela081" target="_blank" class="contact-link">
+          <span class="contact-link-icon">🔗</span>
+          <div>
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-value">linkedin.com/in/Manideepvodela081</div>
+          </div>
+        </a>
+        <div class="contact-link" style="cursor:default">
+          <span class="contact-link-icon">📍</span>
+          <div>
+            <div class="contact-link-label">Location</div>
+            <div class="contact-link-value">Hyderabad, Telangana, India</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 Vodela Manideep · Aeronautical Engineer · Built with purpose
+</footer>
+
+</body>
+</html>
